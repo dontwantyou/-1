@@ -7,12 +7,11 @@ export const options = {
   thresholds: {
     checks: ['rate==1.0'],
     http_req_failed: ['rate==0.0'],
-    http_req_duration: ['p(95)<5000'], // Лимит 5 секунд, чтобы не падало из-за скорости GitHub
+    http_req_duration: ['p(95)<1500'], 
   },
 };
 
 export default function () {
-  // Проверяем наш новый файл bmi.html
   const res = http.get('https://ghggtygt4-boop.github.io/000/bmi.html');
 
   check(res, {
