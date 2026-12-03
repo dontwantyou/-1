@@ -2,7 +2,7 @@ name: Автотесты k6 ИМТ + Отчет
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "master" ] # Поддержка любой главной ветки
   workflow_dispatch:
 
 jobs:
@@ -14,12 +14,16 @@ jobs:
 
       - name: 2. Установить k6
         uses: grafana/setup-k6-action@v1
+        
+      # ЭТОТ БЛОК РЕШАЕТ ПРОБЛЕМУ (Ждем, пока GitHub Pages обновит сайт)
+      - name: 3. Подождать обновление GitHub Pages (60 секунд)
+        run: sleep 60
 
-      - name: 3. Запустить тест k6
+      - name: 4. Запустить тест k6
         id: k6
         run: k6 run --summary-export=bmi-report.json tests/bmi-k6.js
 
-      - name: 4. Сформировать отчет в Summary
+      - name: 5. Сформировать отчет в Summary
         if: always()
         env:
           K6_OUTCOME: ${{ steps.k6.outcome }}
@@ -50,7 +54,7 @@ jobs:
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
           '
 
-      - name: 5. Сохранить JSON-отчет
+      - name: 6. Сохранить JSON-отчет
         if: always()
         uses: actions/upload-artifact@v4
         with:
